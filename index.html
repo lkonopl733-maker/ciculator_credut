@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Калькулятор кредиту</title>
+  </head>
+  <body>
+    <h2>Калькулятор кредиту</h2>
+
+    <form action="/credit" method="POST">
+      <!-- Сума кредиту -->
+      <div>
+        <label for="amount">Сума кредиту ($):</label>
+        <input
+          type="number"
+          id="amount"
+          name="amount"
+          step="1000"
+          min="1000"
+          required
+        />
+      </div>
+
+      <!-- Термін кредиту -->
+      <div>
+        <label for="months">Термін (у місяцях):</label><br />
+        <input
+          type="range"
+          id="months"
+          name="months"
+          min="1"
+          max="60"
+          value="12"
+          required
+        />
+        <span>1 - 60 місяців</span>
+      </div>
+
+      <!-- Призначення кредиту -->
+      <div>
+        <label for="purpose">Для чого ВИ берете кредит?:</label>
+        <select id="purpose" name="purpose" required>
+          <option value="">Оберіть ціль кредиту</option>
+          <option value="car">Авто</option>
+          <option value="home">Житло</option>
+          <option value="education">Освіта</option>
+          <option value="business">Бізнес</option>
+          <option value="treatment">Лікування</option>
+          <option value="other">Інше</option>
+        </select>
+      </div>
+
+      <!-- Кнопки -->
+      <div>
+        <button type="submit">Розрахувати</button>
+        <button type="reset">Очистити</button>
+      </div>
+    </form>
+  </body>
+</html>
